@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Jun  8 15:28:14 2026
+
+@author: karthik u
+"""
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker Pro</title>
+
+    <!-- CSS (Flask static link) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💰 Expense Tracker Pro</h1>
+
+    <!-- Balance Section -->
+    <div class="balance">
+        Balance: ₹ {{ balance }}
+    </div>
+
+    <!-- Add Transaction Form -->
+    <form action="/add" method="POST">
+
+        <input type="number" name="amount" placeholder="Enter Amount" required>
+
+        <input type="text" name="category" placeholder="Enter Category" required>
+
+        <select name="type" required>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+        <button type="submit">➕ Add Transaction</button>
+
+    </form>
+
+    <!-- Transactions Table -->
+    <table>
+
+        <tr>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+
+        {% for t in transactions %}
+
+        <tr>
+            <td>{{ t.type }}</td>
+            <td>{{ t.category }}</td>
+            <td>₹ {{ t.amount }}</td>
+            <td>
+                <a href="/delete/{{ loop.index0 }}">Delete</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
+    </table>
+
+</div>
+
+</body>
+</html>
